@@ -23,5 +23,5 @@ if __name__ == "__main__":
     s = Store()
     s.add_product("Shirt", 20, 10)
     print(s.place_order(0, "Ali", 3))    
-    print(s.place_order(0, "Sara", 20))  
+    print(s.place_order(0, "Hashim", 20))  
     print(s.load("products.json"))       
