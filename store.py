@@ -1,5 +1,4 @@
 import json, os
-
 class Store:
     def load(self, f):
         return json.load(open(f)) if os.path.exists(f) else []
@@ -9,13 +8,13 @@ class Store:
         items = self.load("products.json")
         items.append({"name": name, "price": price, "stock": stock})
         self.save("products.json", items)
-    def place_order(self, i, customer, qty):
+    def place_order(self, i, customer, quantity):
         items = self.load("products.json")
-        if items[i]["stock"] < qty:
+        if items[i]["stock"] < quantity:
             return False
-        items[i]["stock"] -= qty          
+        items[i]["stock"] -= quantity          
         orders = self.load("orders.json")
-        orders.append({"customer": customer, "product": items[i]["name"], "qty": qty})
+        orders.append({"customer": customer, "product": items[i]["name"], "quantity": quantity})
         self.save("products.json", items)
         self.save("orders.json", orders)
         return True
