@@ -1,0 +1,4 @@
+E-Commerce-Admin-Dashboard/
+__pycache__/
+*.pyc
+.venv/
