@@ -8,6 +8,20 @@ class Store:
         items = self.load("products.json")
         items.append({"name": name, "price": price, "stock": stock})
         self.save("products.json", items)
+    def update_product(self, i, name, price, stock):
+        items = self.load("products.json")
+        if not 0 <= i < len(items):
+            return False
+        items[i] = {"name": name, "price": price, "stock": stock}
+        self.save("products.json", items)
+        return True
+    def delete_product(self, i):
+        items = self.load("products.json")
+        if not 0 <= i < len(items):
+            return False
+        items.pop(i)
+        self.save("products.json", items)
+        return True
     def place_order(self, i, customer, quantity):
         items = self.load("products.json")
         if items[i]["stock"] < quantity:
@@ -24,3 +38,8 @@ if __name__ == "__main__":
     print(s.place_order(0, "Ali", 3))    
     print(s.place_order(0, "Hashim", 20))  
     print(s.load("products.json"))
+    print(s.update_product(0, "Shirt", 25, 15))   
+    print(s.load("products.json"))                
+    print(s.delete_product(0))                    
+    print(s.delete_product(5))                    
+    print(s.load("products.json"))                
