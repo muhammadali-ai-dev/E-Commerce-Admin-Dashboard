@@ -13,7 +13,6 @@ class Store:
             json.dump(data, file, indent=2)
     def login(self, user, pwd):
         return (user, pwd) == ("Ali16", "hashim55")
-    # products
     def add_product(self, name, price, stock):
         self.save(P, self.load(P) + [{"name": name, "price": price, "stock": stock}])
     def update_product(self, i, name, price, stock):
@@ -28,7 +27,6 @@ class Store:
         items = self.load(P)
         items[i]["stock"] += qty
         self.save(P, items)
-    # orders
     def place_order(self, i, customer, qty):
         items, orders = self.load(P), self.load(O)
         p = items[i]
@@ -59,15 +57,13 @@ class Store:
         self.save(P, items)
         self.save(O, orders)
         return True
-    # inventory
     def low_stock(self):
         return [p for p in self.load(P) if p["stock"] < self.LOW_STOCK]
     def inventory(self):
         return [{"Product": p["name"], "Stock": p["stock"],
                  "Status": "Out of stock" if p["stock"] == 0 else "Low" if p["stock"] < self.LOW_STOCK else "In stock"}
                 for p in self.load(P)]
-    # dashboard
-    def total(self, key, value):  # add up values of active orders, grouped by key
+    def total(self, key, value):  
         out = {}
         for o in self.load(O):
             if o["status"] != "Cancelled":
